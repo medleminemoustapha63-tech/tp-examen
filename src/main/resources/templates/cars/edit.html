@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier l'annonce - MarketPlace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-white">
+                        <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Modifier l'annonce</h4>
+                    </div>
+                    <div class="card-body">
+                        
+                        <form th:action="@{/cars/edit/{id}(id=${car.id})}" th:object="${car}" method="post">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Marque *</label>
+                                    <input type="text" th:field="*{brand}" class="form-control" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Modèle *</label>
+                                    <input type="text" th:field="*{model}" class="form-control" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Année *</label>
+                                    <input type="number" th:field="*{year}" class="form-control" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Prix (MRU) *</label>
+                                    <input type="number" step="0.01" th:field="*{price}" class="form-control" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Kilométrage</label>
+                                    <input type="number" th:field="*{mileage}" class="form-control">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Carburant</label>
+                                    <!-- CORRECTION : fuel → fuelType -->
+                                    <select th:field="*{fuelType}" class="form-select">
+                                        <option value="ESSENCE">Essence</option>
+                                        <option value="DIESEL">Diesel</option>
+                                        <option value="ELECTRIQUE">Électrique</option>
+                                        <option value="HYBRIDE">Hybride</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Transmission</label>
+                                    <select th:field="*{transmission}" class="form-select">
+                                        <option value="MANUELLE">Manuelle</option>
+                                        <option value="AUTOMATIQUE">Automatique</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea th:field="*{description}" class="form-control" rows="4"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">URL de l'image</label>
+                                <input type="text" th:field="*{imageUrl}" class="form-control" placeholder="https://...">
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i> Après modification, votre annonce sera mise à jour immédiatement.
+                            </div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="bi bi-save"></i> Enregistrer
+                                </button>
+                                <a href="/cars/my-ads" class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i> Annuler
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

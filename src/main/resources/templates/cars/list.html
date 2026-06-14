@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Annonces - MarketPlace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <div th:replace="fragments/navbar :: navbar"></div>
+
+    <div class="container my-5">
+        <h1 class="mb-4"><i class="bi bi-car-front"></i> Toutes les annonces</h1>
+        
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-funnel"></i> Filtres</h5>
+                        <form th:action="@{/cars/list}" method="get">
+                            <div class="mb-3">
+                                <label class="form-label">Marque</label>
+                                <input type="text" name="brand" class="form-control" placeholder="Ex: Renault">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Carburant</label>
+                                <select name="fuelType" class="form-select">
+                                    <option value="">Tous</option>
+                                    <option value="ESSENCE">Essence</option>
+                                    <option value="DIESEL">Diesel</option>
+                                    <option value="ELECTRIQUE">Électrique</option>
+                                    <option value="HYBRIDE">Hybride</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-search"></i> Filtrer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-md-6 mb-4" th:each="car : ${cars}">
+                        <div class="card h-100 shadow-sm">
+                            <img th:src="${car.imageUrl != null ? car.imageUrl : '/images/car-placeholder.jpg'}" 
+                                 class="card-img-top" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="${car.brand} + ' ' + ${car.model}"></h5>
+                                <p class="card-text text-primary h4" th:text="'MRU ' + ${car.price}"></p>
+                                <p class="card-text text-muted">
+                                    <i class="bi bi-calendar"></i> <span th:text="${car.year}"></span> |
+                                    <i class="bi bi-speedometer2"></i> <span th:text="${car.mileage} + ' km'"></span>
+                                </p>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a th:href="@{/cars/details/{id}(id=${car.id})}" class="btn btn-primary flex-grow-1">
+                                        <i class="bi bi-eye"></i> Voir
+                                    </a>
+                                    <form method="post" th:action="@{/compare/add/{id}(id=${car.id})}" class="flex-grow-1">
+                                        <input type="hidden" name="redirectUrl" value="/compare">
+                                        <button type="submit" class="btn btn-outline-secondary w-100">
+                                            <i class="bi bi-graph-up"></i> Comparer
+                                        </button>
+                                    </form>
+                                    <form method="post" th:action="@{/purchase/buy/{id}(id=${car.id})}" class="flex-grow-1">
+                                        <button type="submit" class="btn btn-success w-100" 
+                                                th:classappend="${!car.available} ? 'btn-secondary' : 'btn-success'"
+                                                th:disabled="${!car.available}">
+                                            <i class="bi bi-cart-check"></i> 
+                                            <span th:if="${car.available}">Acheter</span>
+                                            <span th:if="${!car.available}">Vendu</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div th:if="${cars != null and cars.isEmpty()}" class="alert alert-info text-center">
+                    <i class="bi bi-info-circle"></i> Aucune annonce trouvée.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

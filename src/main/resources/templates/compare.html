@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparer des véhicules - MarketPlace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <div th:replace="fragments/navbar :: navbar"></div>
+
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">
+                <i class="bi bi-graph-up"></i> Comparateur de véhicules
+            </h1>
+            <p class="lead">Comparez deux véhicules côte à côte et trouvez le meilleur choix.</p>
+        </div>
+
+        <!-- Formulaire de sélection des véhicules -->
+        <form method="get" action="/compare/result" class="mb-5">
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-car-front display-3 text-primary"></i>
+                            <h4 class="mt-3">Premier véhicule</h4>
+                            <select name="car1" class="form-select mt-3" required>
+                                <option value="">-- Sélectionnez un véhicule --</option>
+                                <option th:each="car : ${allCars}" th:value="${car.id}" 
+                                        th:text="${car.brand} + ' ' + ${car.model} + ' (' + ${car.year} + ')'"></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 text-center d-flex align-items-center justify-content-center">
+                    <i class="bi bi-arrow-left-right display-4 text-muted"></i>
+                </div>
+                <div class="col-md-5">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-car-front display-3 text-success"></i>
+                            <h4 class="mt-3">Deuxième véhicule</h4>
+                            <select name="car2" class="form-select mt-3" required>
+                                <option value="">-- Sélectionnez un véhicule --</option>
+                                <option th:each="car : ${allCars}" th:value="${car.id}" 
+                                        th:text="${car.brand} + ' ' + ${car.model} + ' (' + ${car.year} + ')'"></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-lg px-5">
+                    <i class="bi bi-arrow-left-right"></i> Comparer
+                </button>
+            </div>
+        </form>
+
+        <!-- Résultat de la comparaison -->
+        <div th:if="${car1 != null and car2 != null}">
+            <div class="table-responsive">
+                <table class="table table-bordered text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th style="width: 150px">Caractéristique</th>
+                            <th th:text="${car1.brand} + ' ' + ${car1.model}"></th>
+                            <th th:text="${car2.brand} + ' ' + ${car2.model}"></th>
+                            <th style="width: 120px">Vainqueur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th class="table-secondary">Année</th>
+                            <td th:text="${car1.year}"></td>
+                            <td th:text="${car2.year}"></td>
+                            <td th:class="${car1.year > car2.year} ? 'bg-success text-white' : (${car1.year < car2.year} ? 'bg-danger text-white' : 'bg-warning')">
+                                <span th:if="${car1.year > car2.year}">🏆 Plus récente</span>
+                                <span th:if="${car2.year > car1.year}">🏆 Plus récente</span>
+                                <span th:if="${car1.year == car2.year}">⚖️ Égalité</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="table-secondary">Kilométrage</th>
+                            <td th:text="${car1.mileage} + ' km'"></td>
+                            <td th:text="${car2.mileage} + ' km'"></td>
+                            <td th:class="${car1.mileage < car2.mileage} ? 'bg-success text-white' : (${car1.mileage > car2.mileage} ? 'bg-danger text-white' : 'bg-warning')">
+                                <span th:if="${car1.mileage < car2.mileage}">🏆 Moins de km</span>
+                                <span th:if="${car2.mileage < car1.mileage}">🏆 Moins de km</span>
+                                <span th:if="${car1.mileage == car2.mileage}">⚖️ Égalité</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="table-secondary">Prix</th>
+                            <td th:text="'€ ' + ${car1.price}"></td>
+                            <td th:text="'€ ' + ${car2.price}"></td>
+                            <td th:class="${car1.price < car2.price} ? 'bg-success text-white' : (${car1.price > car2.price} ? 'bg-danger text-white' : 'bg-warning')">
+                                <span th:if="${car1.price < car2.price}">🏆 Moins cher</span>
+                                <span th:if="${car2.price < car1.price}">🏆 Moins cher</span>
+                                <span th:if="${car1.price == car2.price}">⚖️ Égalité</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="table-secondary">Carburant</th>
+                            <td th:text="${car1.fuelType}"></td>
+                            <td th:text="${car2.fuelType}"></td>
+                            <td><span th:if="${car1.fuelType == car2.fuelType}">⚖️ Identique</span>
+                                <span th:if="${car1.fuelType != car2.fuelType}">🔀 Différent</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="table-secondary">Transmission</th>
+                            <td th:text="${car1.transmission}"></td>
+                            <td th:text="${car2.transmission}"></td>
+                            <td><span th:if="${car1.transmission == car2.transmission}">⚖️ Identique</span>
+                                <span th:if="${car1.transmission != car2.transmission}">🔀 Différent</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th class="table-secondary">Action</th>
+                            <td>
+                                <a th:href="@{/cars/details/{id}(id=${car1.id})}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Voir détails
+                                </a>
+                            </td>
+                            <td>
+                                <a th:href="@{/cars/details/{id}(id=${car2.id})}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Voir détails
+                                </a>
+                            </td>
+                            <td>
+                                <a href="/compare/clear" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i> Nouvelle comparaison
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Message si aucun véhicule sélectionné -->
+        <div th:if="${car1 == null or car2 == null}" class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> 
+            <strong>Aucune comparaison en cours.</strong><br>
+            Sélectionnez deux véhicules ci-dessus et cliquez sur "Comparer".
+        </div>
+    </div>
+
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <footer th:fragment="footer" class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-car-front"></i> MarketPlace</h5>
+                    <p>La plateforme de confiance pour acheter et vendre des véhicules d'occasion.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Liens utiles</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/cars/list" class="text-white-50 text-decoration-none">Annonces</a></li>
+                        <li><a href="/about" class="text-white-50 text-decoration-none">À propos</a></li>
+                        <li><a href="/contact" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p><i class="bi bi-envelope"></i> contact@marketplace.com</p>
+                    <p><i class="bi bi-phone"></i> +222 41377720/ +222 30584400</p>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p>&copy; 2026 MarketPlace - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - MarketPlace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h2 class="mb-0">📞 Contactez-nous</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-center">Nous sommes à votre disposition pour répondre à toutes vos questions.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-geo-alt-fill text-primary"></i> Adresse</h5>
+                                <p>Dakar, Sénégal<br>Plateforme de vente de véhicules</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-telephone-fill text-primary"></i> Téléphone</h5>
+                                <p>+221 77 123 45 67<br>+221 78 123 45 67</p>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-envelope-fill text-primary"></i> Email</h5>
+                                <p>contact@marketplace.com<br>support@marketplace.com</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="bi bi-clock-fill text-primary"></i> Horaires</h5>
+                                <p>Lundi - Vendredi: 9h - 18h<br>Samedi: 10h - 14h</p>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <h5 class="text-center">Suivez-nous</h5>
+                        <div class="text-center">
+                            <a href="#" class="btn btn-outline-primary m-1"><i class="bi bi-facebook"></i> Facebook</a>
+                            <a href="#" class="btn btn-outline-info m-1"><i class="bi bi-twitter"></i> Twitter</a>
+                            <a href="#" class="btn btn-outline-danger m-1"><i class="bi bi-instagram"></i> Instagram</a>
+                            <a href="#" class="btn btn-outline-primary m-1"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="alert alert-info text-center">
+                            <i class="bi bi-info-circle"></i> Pour toute question concernant une annonce, contactez directement le vendeur via la page de l'annonce.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
